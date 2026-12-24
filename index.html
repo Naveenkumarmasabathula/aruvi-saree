@@ -1,21 +1,147 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARUVI • House of Silk</title>
-<link rel="stylesheet" href="style.css">
-<body>
-<div class="intro">ARUVI</div>
-<nav><a href="#"><strong>ARUVI</strong></a><div id="links"></div><button id="menu">Menu</button><button id="saved" aria-label="Wishlist">♡ 0</button><button id="bag">Bag</button></nav>
-<header><h1>Silk woven for the divine.</h1><div class="row"><div><small>Kanchipuram • Tamil Nadu</small><h2 id="featured"></h2><div id="swatches"></div></div><div><a class="pill" href="#shop">Explore ↓</a> <button id="buy"></button></div></div></header>
-<aside>HANDWOVEN SILKS &nbsp; ✦ &nbsp; TEMPLE BORDERS &nbsp; ✦ &nbsp; GOLD ZARI</aside>
-<section id="moods"><small>The occasion</small><h2>Six moods. Timeless drapes.</h2><div class="strip" id="arches"></div></section>
-<section id="look"><div id="model"></div><div><small>The fitting room</small><h2>Try the look.</h2><div class="row"><button onclick="lookAt(-1)">←</button><b id="outfit"></b><button onclick="lookAt(1)">→</button></div><div id="pieces"></div><button id="bundle"></button></div></section>
-<section id="muse"><small>The muse</small><h2>One endless saree.</h2><div id="silk"></div><div class="row"><button onclick="slide(-1)">←</button><button id="silkBuy"></button><button onclick="slide(1)">→</button></div></section>
-<section id="shop"><small>The collection</small><h2>Find your forever saree.</h2><div class="row"><div id="filters"></div><span id="count"></span><div><button onclick="moveByCard(-1)">←</button> <button onclick="moveByCard(1)">→</button></div></div><div id="catalog" class="strip" tabindex="0"></div></section>
-<section id="rack"><small>The wardrobe</small><h2>Every silk, on the rail.</h2><select id="kind" aria-label="Garment type"><option>All pieces</option><option>Saree</option><option>Blouse</option><option>Half saree</option></select><div id="rail" class="strip"></div></section>
-<section id="reels"><small>Five photo stories</small><h2>Silk, in motion.</h2><div class="strip" id="stories"></div></section>
-<section id="bridal"><small>The bridal collection</small><h2>Seven wedding lamps.</h2><div id="lamps"></div><div id="lights"></div><button id="bride"></button></section>
-<section id="loom"><div><small>The loom</small><h2>Three silks,<br>one weave.</h2><p>Choose a border, body and pallu. Save 10% on the trio.</p><div id="choices"></div><button id="weave"></button> <button id="reset">Start over</button></div><div id="cloth"></div></section>
-<footer><div class="mark">ARUVI</div><a href="#">Back to top ↑</a><a href="#shop">All sarees</a><a href="https://github.com/alagappan567/aruvi-saree">Original design & images</a><form id="newsletter"><input type="email" placeholder="Email address" aria-label="Email address" required><button>Join</button><div>Newsletter preview · No email sent</div></form></footer>
-<dialog id="drawer"><form method="dialog"><button>Close ×</button></form><div id="detail"></div></dialog>
-<script src="store.js"></script></body></html>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>ARUVI • House of Silk</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <nav>
+      <div class="navgroup">
+        <button id="menu" aria-label="Open menu">☰</button
+        ><a href="#shop">Shop sarees</a><a href="#look">The look</a
+        ><a href="#bridal">Bridal</a>
+      </div>
+      <a href="#" class="brand"
+        ><svg viewBox="0 0 60 42">
+          <path
+            d="M30 37Q13 25 30 3Q47 25 30 37ZM30 37Q8 34 10 11Q20 14 23 21M30 37Q52 34 50 11Q40 14 37 21M30 37Q9 41 2 22L12 25M30 37Q51 41 58 22L48 25"
+          /></svg
+        >ARUVI</a
+      >
+      <div class="navgroup">
+        <a href="#loom">The loom</a
+        ><button id="saved" aria-label="Wishlist"></button
+        ><button id="bag"></button>
+      </div>
+      <div id="links"></div>
+    </nav>
+    <header>
+      <div id="campaign"></div>
+      <div class="copy">
+        <small>The signature collection</small>
+        <h1>Silk woven<br /><em>for the divine.</em></h1>
+        <p>
+          Discover the temple borders, jewel tones and<br />
+          intricate zari of Kanchipuram silk.
+        </p>
+        <a class="pill" href="#shop">Explore sarees <span>⟶</span></a>
+      </div>
+      <div class="herofoot">
+        <div class="pager">
+          <button onclick="feature(hero - 1)" aria-label="Previous silk">
+            ←</button
+          ><span id="page"></span
+          ><button onclick="feature(hero + 1)" aria-label="Next silk">→</button>
+        </div>
+        <button id="buy"></button>
+      </div>
+    </header>
+    <aside>
+      Kanchipuram silk <i>✧</i> Temple borders <i>✧</i> Gold zari
+      <i>✧</i> Bridal heirlooms
+    </aside>
+    <section id="moods">
+      <small>The occasion</small>
+      <h2>Six moods. <em>Timeless drapes.</em></h2>
+      <div class="strip" id="arches"></div>
+    </section>
+    <section id="look">
+      <div id="model"></div>
+      <div>
+        <small>The fitting room</small>
+        <h2>Try the look.</h2>
+        <div class="row">
+          <button onclick="lookAt(-1)">←</button><b id="outfit"></b
+          ><button onclick="lookAt(1)">→</button>
+        </div>
+        <div id="pieces"></div>
+        <button id="bundle"></button>
+      </div>
+    </section>
+    <section id="muse">
+      <small>The muse</small>
+      <h2>One endless saree.</h2>
+      <div id="silk"></div>
+      <div class="row">
+        <button onclick="slide(-1)">←</button><button id="silkBuy"></button
+        ><button onclick="slide(1)">→</button>
+      </div>
+    </section>
+    <section id="shop">
+      <small>The collection</small>
+      <h2>Find your <em>forever saree.</em></h2>
+      <div class="row">
+        <div id="filters"></div>
+        <span id="count"></span>
+        <div>
+          <button onclick="moveByCard(-1)">←</button>
+          <button onclick="moveByCard(1)">→</button>
+        </div>
+      </div>
+      <div id="catalog" class="strip" tabindex="0"></div>
+    </section>
+    <section id="rack">
+      <small>The wardrobe</small>
+      <h2>Every silk, on the rail.</h2>
+      <select id="kind" aria-label="Garment type">
+        <option>All pieces</option>
+        <option>Saree</option>
+        <option>Blouse</option>
+        <option>Half saree</option>
+      </select>
+      <div id="rail" class="strip"></div>
+    </section>
+    <section id="reels">
+      <small>Five photo stories</small>
+      <h2>Silk, in motion.</h2>
+      <div class="strip" id="stories"></div>
+    </section>
+    <section id="bridal">
+      <div id="lamps"></div>
+      <div>
+        <small>The bridal collection</small>
+        <h2>Seven wedding<br /><em>lamps.</em></h2>
+        <p>Light a lamp to reveal a bridal weave.</p>
+        <div id="lights"></div>
+        <button id="bride"></button>
+      </div>
+    </section>
+    <section id="loom">
+      <div>
+        <small>The loom</small>
+        <h2>Three silks,<br />one weave.</h2>
+        <p>Choose a border, body and pallu. Save 10% on the trio.</p>
+        <div id="choices"></div>
+        <button id="weave"></button> <button id="reset">Start over</button>
+      </div>
+      <div id="cloth"></div>
+    </section>
+    <footer>
+      <small>Kanchipuram · Tamil Nadu</small>
+      <div class="mark">ARUVI</div>
+      <div class="row">
+        <a href="#">Back to top ↑</a><a href="#shop">All sarees</a
+        ><a href="https://github.com/alagappan567/aruvi-saree"
+          >Design inspiration ↗</a
+        ><span>Demo boutique · No orders or payments</span>
+      </div>
+    </footer>
+    <dialog id="drawer">
+      <form method="dialog"><button>Close &nbsp; ×</button></form>
+      <div id="detail"></div>
+    </dialog>
+    <script src="store.js"></script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 # Aruvi storefront demo
 
-Open `index.html` in a modern browser. The site runs without a build or external services. The bag and wishlist use browser storage. Prices, inventory and colour variations are illustrative. The newsletter and payments are offline. The five stories use stills. Replace the reference imagery with licensed assets before commercial use.
+Open `index.html` in a modern browser. The site runs without a build or external services. The bag and wishlist use browser storage. Prices, inventory and colour variations are illustrative. The newsletter and payments are offline. The five stories use stills. The storefront uses eight generated fashion portraits. Replace illustrative imagery and inventory with verified product details before commercial use.
 
 Based on [alagappan567/aruvi-saree](https://github.com/alagappan567/aruvi-saree). The original project notes follow.
 
