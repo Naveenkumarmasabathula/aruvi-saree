@@ -1,65 +1,21 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ARUVI • House of Silk</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fffbf4;color:#421120;font:16px/1.5 system-ui}html{scroll-behavior:smooth}a,button{color:inherit;text-decoration:none;cursor:pointer}button,.pill{display:inline-block;border:1px solid #bf9053;background:#700e27;color:white;padding:12px 20px;border-radius:32px;font:600 14px system-ui}button:hover,.pill:hover{background:#a43146}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{background:#400b1b;color:#ffe6af;padding:12px 5%;font-size:14px}nav{position:sticky;top:0;z-index:5}strong{font:26px Georgia;letter-spacing:3px}header{background:#490835;color:white;position:relative}h1{margin:0;height:30vw;background:url(screenshots/01-hero.jpg) center 17.5%/100% auto;font-size:0}header .row{padding:3vw 6%;background:linear-gradient(#520744,#31071f);box-shadow:0 -2vw 2vw #520744;position:relative}aside{background:#ecce92;text-align:center;padding:11px;font-size:11px;letter-spacing:3px}section{padding:6vw;scroll-margin-top:70px}h2{font:normal clamp(38px,5vw,90px)/1 Georgia;margin:14px 0 32px;letter-spacing:-.04em}small{letter-spacing:3px;text-transform:uppercase}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:32px}.photo{height:26vw;background-size:auto 100%;background-position:center;border-radius:50% 50% 6px 6px;transition:.4s}.photo:hover{background-size:auto 110%}article h3{font:24px Georgia;margin-bottom:5px}article button{padding:8px 14px}#look,#loom{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;background:#f5e8d5}.portrait{height:45vw;background:url(screenshots/05-look-close.jpg) 29% 50%/auto 120%;border-radius:48% 48% 0 0}#bridal{color:#ffeac2;background:#31140c;text-align:center}#lamps{background:url(screenshots/11-bridal.jpg) center/auto 110%;height:42vw;width:36vw;margin:25px auto;border-radius:50% 50% 0 0}select{padding:12px;background:#fffaf0;border:1px solid tan;border-radius:8px;color:inherit;font:inherit}label{display:flex;justify-content:space-between;align-items:center;margin:14px 0}#cloth{height:40vw;transform:perspective(700px) rotateX(12deg);box-shadow:0 25px 28px #38170842;border-block:25px double #d5a44f;background:repeating-linear-gradient(90deg,#fff2,transparent 9%,#1004 16%,transparent 23%),radial-gradient(ellipse,#edc66f 9%,transparent 10%) 0 0/38px 48px,linear-gradient(var(--a) 15%,var(--b) 15% 75%,var(--c) 75%)}dialog{background:#fffbf4;border:0;border-radius:20px;width:min(440px,94vw);color:inherit;padding:30px}dialog::backdrop{background:#22041399}footer{padding:5vw}
-@media(max-width:760px){nav a:not(:first-child){display:none}h1{height:33vw;background-position:center 20%}header .row{padding:24px}section{padding:42px 5%}#grid{grid-template-columns:1fr 1fr;gap:22px 12px}.photo{height:54vw}article h3{font-size:19px}#look,#loom{grid-template-columns:1fr}.portrait,#cloth{height:98vw}#lamps{width:80vw;height:94vw}aside{letter-spacing:1px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-<nav><a href="#"><strong>ARUVI</strong></a><a href="#shop">Sarees</a><a href="#look">Try the look</a><a href="#bridal">Bridal</a><a href="#loom">The loom</a><button id="bag">Bag (0)</button></nav>
-<header><h1>Silk woven for the divine.</h1><div class="row"><div><small>Kanchipuram • Tamil Nadu</small><h2>Magenta Shot Silk</h2><a class="pill" href="#shop">Explore the collection ↓</a></div><button onclick="add(0)">Add to bag · ₹29,800</button></div></header>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="intro">ARUVI</div>
+<nav><a href="#"><strong>ARUVI</strong></a><div id="links"></div><button id="menu">Menu</button><button id="saved" aria-label="Wishlist">♡ 0</button><button id="bag">Bag</button></nav>
+<header><h1>Silk woven for the divine.</h1><div class="row"><div><small>Kanchipuram • Tamil Nadu</small><h2 id="featured"></h2><div id="swatches"></div></div><div><a class="pill" href="#shop">Explore ↓</a> <button id="buy"></button></div></div></header>
 <aside>HANDWOVEN SILKS &nbsp; ✦ &nbsp; TEMPLE BORDERS &nbsp; ✦ &nbsp; GOLD ZARI</aside>
-<section id="shop"><small>The collection</small><div class="row"><h2>Find your forever saree.</h2><select aria-label="Filter collection" id="filter"><option>All silks</option><option>Bridal</option><option>Festive</option></select></div><div id="grid"></div></section>
-<section id="look"><div class="portrait" id="model"></div><div><small>The fitting room</small><h2>Try the look.</h2><p>Switch between the full drape and a closer view of the jewellery and blouse.</p><button id="zoom">Show full look</button> <button onclick="add(1)">Add Turquoise Tide</button></div></section>
-<section id="bridal"><small>The bridal collection</small><h2>Arakku Nischayam Silk</h2><div id="lamps"></div><button onclick="add(2)">Add to bag · ₹38,700</button></section>
-<section id="loom"><div><small>The loom</small><h2>Three silks,<br>one weave.</h2><div id="choices"></div><button id="weave">Add custom weave · ₹31,770</button></div><div id="cloth"></div></section>
-<footer><strong>ARUVI</strong><a href="#">Back to top ↑</a><a href="https://github.com/alagappan567/aruvi-saree">Design & photography references</a></footer>
-<dialog id="drawer"><form method="dialog"><button>Close ×</button></form><h2>Your bag</h2><div id="items"></div><p>Demo store · No payments or orders</p></dialog>
-<script>
-const products=[
-['Magenta Shot Silk',29800,'01-hero',52,'Festive'],
-['Turquoise Tide',19400,'04-try-the-look',30,'Festive'],
-['Arakku Nischayam',38700,'11-bridal',50,'Bridal'],
-['Coral Zari',24900,'05-look-close',29,'Bridal']]
-const money=n=>'₹'+n.toLocaleString('en-IN')
-function render(){
- grid.innerHTML=products.map(([name,price,img,pos,type],i)=>filter.value==='All silks'||filter.value===type?
- `<article><div class="photo" style="background-image:url(screenshots/${img}.jpg);background-position:${pos}% center"></div><h3>${name}</h3><div class="row">${money(price)}<button onclick="add(${i})">Add +</button></div></article>`:'').join('')
-}
-filter.onchange=render
-render()
-let full=false
-zoom.onclick=()=>{
- full=!full
- model.style.backgroundImage=full?'url(screenshots/04-try-the-look.jpg)':''
- zoom.textContent=full?'Show details':'Show full look'
-}
-const colors={Ruby:'#831533',Peacock:'#005966',Marigold:'#d99525',Plum:'#532357',Ivory:'#e8d5ab'}
-choices.innerHTML=['Border','Body','Pallu'].map((part,i)=>`<label>${part}<select>${Object.keys(colors).map((c,j)=>`<option ${i===j?'selected':''}>${c}</option>`).join('')}</select></label>`).join('')
-const picks=()=>Array.from(choices.querySelectorAll('select'),s=>s.value)
-choices.onchange=()=>picks().forEach((c,i)=>cloth.style.setProperty('--'+'abc'[i],colors[c]))
-choices.onchange()
-let cart=JSON.parse(localStorage.getItem('aruvi-cart')||'[]')
-function refresh(){
- localStorage.setItem('aruvi-cart',JSON.stringify(cart))
- bag.textContent='Bag ('+cart.length+')'
- items.replaceChildren()
- cart.forEach(([name,price],i)=>{
- const line=document.createElement('p'),remove=document.createElement('button')
- line.className='row'
- remove.textContent='Remove'
- remove.onclick=()=>{cart.splice(i,1);refresh()}
- line.append(name+' · '+money(price),remove)
- items.append(line)
- })
- items.append(cart.length?'Total '+money(cart.reduce((s,p)=>s+p[1],0)):'Your bag is empty.')
-}
-function add(i){
- cart.push(i===4?['Custom • '+picks().join(' / '),31770]:products[i].slice(0,2))
- refresh()
- drawer.showModal()
-}
-weave.onclick=()=>add(4)
-bag.onclick=()=>drawer.showModal()
-refresh()
-</script></html>
+<section id="moods"><small>The occasion</small><h2>Six moods. Timeless drapes.</h2><div class="strip" id="arches"></div></section>
+<section id="look"><div id="model"></div><div><small>The fitting room</small><h2>Try the look.</h2><div class="row"><button onclick="lookAt(-1)">←</button><b id="outfit"></b><button onclick="lookAt(1)">→</button></div><div id="pieces"></div><button id="bundle"></button></div></section>
+<section id="muse"><small>The muse</small><h2>One endless saree.</h2><div id="silk"></div><div class="row"><button onclick="slide(-1)">←</button><button id="silkBuy"></button><button onclick="slide(1)">→</button></div></section>
+<section id="shop"><small>The collection</small><h2>Find your forever saree.</h2><div class="row"><div id="filters"></div><span id="count"></span><div><button onclick="moveByCard(-1)">←</button> <button onclick="moveByCard(1)">→</button></div></div><div id="catalog" class="strip" tabindex="0"></div></section>
+<section id="rack"><small>The wardrobe</small><h2>Every silk, on the rail.</h2><select id="kind" aria-label="Garment type"><option>All pieces</option><option>Saree</option><option>Blouse</option><option>Half saree</option></select><div id="rail" class="strip"></div></section>
+<section id="reels"><small>Five photo stories</small><h2>Silk, in motion.</h2><div class="strip" id="stories"></div></section>
+<section id="bridal"><small>The bridal collection</small><h2>Seven wedding lamps.</h2><div id="lamps"></div><div id="lights"></div><button id="bride"></button></section>
+<section id="loom"><div><small>The loom</small><h2>Three silks,<br>one weave.</h2><p>Choose a border, body and pallu. Save 10% on the trio.</p><div id="choices"></div><button id="weave"></button> <button id="reset">Start over</button></div><div id="cloth"></div></section>
+<footer><div class="mark">ARUVI</div><a href="#">Back to top ↑</a><a href="#shop">All sarees</a><a href="https://github.com/alagappan567/aruvi-saree">Original design & images</a><form id="newsletter"><input type="email" placeholder="Email address" aria-label="Email address" required><button>Join</button><div>Newsletter preview · No email sent</div></form></footer>
+<dialog id="drawer"><form method="dialog"><button>Close ×</button></form><div id="detail"></div></dialog>
+<script src="store.js"></script></body></html>
